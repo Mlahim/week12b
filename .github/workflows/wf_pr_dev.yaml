@@ -1,0 +1,26 @@
+name: wf_pr_develop //name of the workflow, it is a required field, it is used to identify the workflow in the github actions tab
+on:   //tells event, when to trigger the workflow , gitjub generate event when we do some action in the repository, we can use that event to trigger the workflow
+  pull_request:
+    branches:
+      - develop
+jobs:  //job is a collection of steps, it is a unit of work that can be run in a runner
+  pr_dev_job:  //job name
+    runs-on: ubuntu-latest //specifies the type of runner that the job will run on, in this case it will run on the latest version of ubuntu
+    steps:
+      - name: Clone Respository //name of the step, it is a required field, it is used to identify the step in the github actions tab
+        uses: actions/checkout@v6 //this action is used to clone the repository, it is a required step to access the code in the repository
+      - name: Install Project Dependencies //name of the step, it is a required field, it is used to identify the step in the github actions tab
+        run: npm ci
+      - name: npx htmlhint **/*.html //name of the step, it is a required field, it is used to identify the step in the github actions tab
+        run: npx htmlhint **/*.html //this command is used to run htmlhint on all html files in the repository, it will check for any errors in the html files and report them in the github actions tab
+      - name: npx stylelint **/*.css //name of the step, it is a required field, it is used to identify the step in the github actions tab
+        run: npx stylelint **/*.css //this command is used to run stylelint
+      - name Build Website
+        run npx parcel build "sourc/index.html" --dist-dir "dist" --public-url "/"
+      - name: Build Docker Image
+        run: docker image build . -t mlahim/web-app:latest // and this is artifact too, -- this command is used to build the docker image, it will use the Dockerfile in the root of the repository to build the image and tag it as mlahim/web-app:latest
+      - name: See the Image
+        run: docker image ls //this command is used to see the list of docker images in the local machine, it will show the mlahim/web-app:latest image that we just built
+      - name: Push Docker  Image on the Docker Hub
+        run: docker image push mlahim/web-app:latest //this command is used to push the docker image to the docker hub, it will push the mlahim/web-app:latest image to the docker hub, you need to have an account on the docker hub and be logged in to push the image
+      
