@@ -11,8 +11,8 @@ jobs:  //job is a collection of steps, it is a unit of work that can be run in a
         uses: actions/checkout@v6 //this action is used to clone the repository, it is a required step to access the code in the repository
       - name: Install Project Dependencies //name of the step, it is a required field, it is used to identify the step in the github actions tab
         run: npm ci    //this command is used to install the project dependencies, it will use the package-lock.json file to install the exact versions of the dependencies, it is faster than npm install and it is recommended for CI/CD pipelines
-      - name: npx htmllint **/*.html //name of the step, it is a required field, it is used to identify the step in the github actions tab
-        run: npx htmllint **/*.html //this command is used to run htmllint on all html files in the repository, it will check for any errors in the html files and report them in the github actions tab
+      - name: npx htmlhint **/*.html //name of the step, it is a required field, it is used to identify the step in the github actions tab
+        run: npx htmlhint **/*.html //this command is used to run htmllint on all html files in the repository, it will check for any errors in the html files and report them in the github actions tab
       - name: npx stylelint **/*.css //name of the step, it is a required field, it is used to identify the step in the github actions tab
         run: npx stylelint **/*.css //this command is used to run stylelint
       - name: Build Website
